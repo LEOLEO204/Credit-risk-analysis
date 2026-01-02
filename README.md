@@ -1,192 +1,273 @@
-Credit Risk Analysis & Scoring Project
-1. Project Overview
+# Phân tích Rủi ro Tín dụng & Chấm điểm Khách hàng
+**Credit Risk Analysis & Scoring Project**
+**Tổng quan dự án (Project Overview)**
 
-This project analyzes credit risk using the German Credit dataset with the goal of understanding default behavior, identifying high-risk customers, and evaluating the business impact of a rule-based credit risk model.
+Trong lĩnh vực ngân hàng, rủi ro tín dụng là một trong những nguyên nhân chính dẫn đến tổn thất tài chính. Việc cấp tín dụng cho khách hàng có xác suất vỡ nợ cao mà không có cơ chế kiểm soát phù hợp sẽ làm gia tăng nợ xấu và ảnh hưởng trực tiếp đến lợi nhuận của tổ chức tài chính.
 
-The project is designed from a banking business perspective, simulating how financial institutions assess loan applicants and manage default risk.
+**Dự án Credit Risk Analysis & Scoring Project** được xây dựng nhằm mô phỏng quy trình phân tích rủi ro tín dụng trong ngân hàng, tập trung vào:
 
-2. Business Objectives
+- Phân tích hành vi vỡ nợ của khách hàng
 
-Analyze overall portfolio default rate
+- Xác định các yếu tố rủi ro chính
 
-Identify key risk drivers of default
+- Xây dựng mô hình chấm điểm rủi ro dựa trên luật (rule-based)
 
-Segment customers by risk level
+- Đánh giá tác động kinh doanh khi áp dụng mô hình vào quyết định cấp tín dụng
 
-Build a rule-based credit risk scoring model
+- Dự án ưu tiên tư duy kinh doanh và khả năng giải thích, thay vì sử dụng các mô hình machine learning phức tạp.
 
-Evaluate loss reduction when rejecting high-risk customers
+**Mục tiêu kinh doanh (Business Objectives)**
 
-3. Dataset
+- Phân tích tỷ lệ vỡ nợ (Default Rate) của toàn bộ danh mục tín dụng
 
-Source: German Credit Dataset
+- Xác định các yếu tố ảnh hưởng mạnh đến rủi ro vỡ nợ
 
-Records: 1,000 customers
+- Phân nhóm khách hàng theo mức độ rủi ro
 
-Target variable:
+- Xây dựng mô hình chấm điểm rủi ro tín dụng dựa trên logic nghiệp vụ
 
-is_default = 1 → customer defaulted
+- Đánh giá khả năng giảm tổn thất tín dụng khi từ chối khách hàng rủi ro cao
 
-is_default = 0 → customer did not default
+**1. Bối cảnh & Vấn đề kinh doanh (Business Context & Problem)**
+# Bối cảnh
 
-Key features include:
+- Ngân hàng không thể từ chối toàn bộ khách hàng rủi ro
 
-Credit amount
+- Tuy nhiên, việc cấp tín dụng không kiểm soát sẽ làm tăng nợ xấu
 
-Loan duration
+Cần một giải pháp:
 
-Checking & savings account status
+- Đơn giản
 
-Credit history
+- Dễ giải thích
 
-Employment & job quality
+- Áp dụng được trong thực tế
 
-Age
+# Vấn đề đặt ra
 
-Loan purpose
+- Làm thế nào để giảm tổn thất tín dụng bằng cách loại bỏ một phần nhỏ khách hàng rủi ro cao,
+trong khi vẫn giữ được phần lớn danh mục cho vay?
 
-4. Tools & Technologies
+**2. Câu hỏi phân tích chính (Key Business Questions)**
 
-SQL Server
+- Tỷ lệ vỡ nợ hiện tại của danh mục tín dụng là bao nhiêu?
 
-Data cleaning & transformation
+- Nhóm khách hàng nào có rủi ro vỡ nợ cao nhất?
 
-Exploratory Data Analysis (EDA)
+- Những đặc điểm nào ảnh hưởng nhiều nhất đến khả năng vỡ nợ?
 
-Risk segmentation
+- Việc từ chối khách hàng rủi ro cao giúp giảm tổn thất bao nhiêu?
 
-Risk scoring logic
+**3. Dữ liệu sử dụng (Dataset)**
 
-Power BI
+- Nguồn dữ liệu: German Credit Dataset
 
-Portfolio KPIs
+- Số lượng bản ghi: 1.000 khách hàng
 
-Risk segmentation dashboard
+# Biến mục tiêu:
 
-Business impact visualization
+- is_default = 1 → Khách hàng vỡ nợ
 
-5. Project Structure
+- is_default = 0 → Khách hàng không vỡ nợ
+
+# Các biến chính:
+
+- credit_amount (Số tiền vay)
+
+- duration (Thời hạn vay)
+
+- checking_status (Trạng thái tài khoản)
+
+- Savings_status (Tình trạng tài khoản tiết kiệm)
+
+- Credit history (Lịch sử tín dụng)
+
+- employment & job (Mức độ ổn định công việc & Loại nghề nghiệp)
+
+- purpose (Mục đích vay)
+
+**4. Công cụ & Công nghệ (Tools & Technologies)**
+- SQL Server
+
+- Làm sạch và chuẩn hóa dữ liệu
+
+- Phân tích EDA
+
+- Xây dựng logic chấm điểm rủi ro
+
+- Đánh giá mô hình & tác động kinh doanh
+
+- Power BI
+
+- Trực quan hóa KPI danh mục tín dụng
+
+- Phân tích phân khúc rủi ro
+
+- Dashboard cho góc nhìn quản lý
+
+**5. Cấu trúc dự án (Project Structure)**
 credit-risk-analysis/
 │
-├── 01_data_cleaning.sql          -- Create clean analytical view
-├── 02_baseline_analysis.sql      -- Portfolio baseline & default rate
-├── 03_feature_risk_analysis.sql  -- Risk analysis by features
-├── 04_risk_scoring_model.sql     -- Rule-based risk score
-├── 05_model_evaluation.sql       -- Confusion matrix & ROI analysis
-├── 06_business_summary.sql       -- Executive summary for business
+├── data/
+│   └── german_credit_data.csv
 │
-├── power_bi_dashboard.pbix
+├── sql/
+│   ├── 01_create_views.sql
+│   ├── 02_data_quality_checks.sql
+│   ├── 03_eda_risk_analysis.sql
+│   ├── 04_risk_scoring.sql
+│   ├── 05_model_evaluation.sql
+│   └── 06_business_summary.sql
+│
+├── reports/
+│   ├── Portfolio_Overview.pbix
+│   ├── Default_Risk_Analysis.pbix
+│   └── Model_Performance_&_Business_Impact.pbix
+│
 └── README.md
 
-6. Data Preparation
 
-Created vw_german_credit_clean
 
-Converted target variable from class to is_default
+**6. Chuẩn bị dữ liệu (Data Preparation)**
 
-Checked missing values on critical features
+- Tạo view phân tích vw_german_credit_clean
 
-Ensured consistent categorical values
+- Chuyển biến mục tiêu từ class sang is_default
 
-7. Exploratory Data Analysis (EDA)
+- Kiểm tra và xử lý missing values
 
-Default rate analysis was performed across:
+- Chuẩn hóa giá trị các biến phân loại
 
-Credit amount (binning)
+- Loại bỏ các nhóm có số lượng mẫu nhỏ để đảm bảo ý nghĩa thống kê
 
-Loan duration
+**7. Phân tích khám phá dữ liệu (Exploratory Data Analysis – EDA)**
 
-Credit history
+# Phân tích tỷ lệ vỡ nợ theo:
 
-Checking & savings status
+- Số tiền vay
 
-Employment & job quality
+- Thời hạn vay
 
-Age
+- Lịch sử tín dụng
 
-Loan purpose
+- Checking & savings account
 
-For each segment:
+- Nghề nghiệp & chất lượng công việc
 
-Customer count
+- Mục đích vay
 
-Default count
+# Với mỗi phân khúc:
 
-Default rate
-(Segments with small sample size were excluded)
+- Số lượng khách hàng
 
-Key insight:
-Customers with poor checking status, critical credit history, long loan duration, low savings, and young age show significantly higher default risk.
+- Số khách hàng vỡ nợ
 
-8. Risk Scoring Model
+- Tỷ lệ vỡ nợ
 
-A rule-based scoring model was built based on business insights.
+# Insight chính
 
-Risk score components include:
+#Khách hàng có:
 
-Checking account status
+- Tài khoản thanh toán kém
 
-Credit history
+- Lịch sử tín dụng xấu
 
-Loan duration
+- Thời hạn vay dài
 
-Credit amount
+- Tiết kiệm thấp
 
-Savings level
 
-Age
+👉 Có tỷ lệ vỡ nợ cao hơn rõ rệt so với trung bình danh mục.
 
-Loan purpose
+**8. Mô hình chấm điểm rủi ro (Risk Scoring Model)**
 
-Customers are classified into:
+# Mô hình chấm điểm rủi ro được xây dựng dựa trên quy tắc nghiệp vụ.
 
-LOW RISK
+# Thành phần điểm rủi ro:
 
-LOW–MEDIUM RISK
+- Checking account status
 
-MEDIUM RISK
+- Credit history
 
-HIGH RISK
+- Loan duration
 
-9. Model Evaluation
+- Credit amount
 
-Confusion matrix
+- Savings level
 
-Accuracy, recall, precision
 
-Business simulation:
+- purpose
 
-Reject HIGH RISK customers only
+# Phân loại khách hàng:
 
-Result:
-Rejecting high-risk customers significantly reduces potential loss while keeping most loan volume.
+- LOW RISK
 
-10. Business Impact
+- LOW–MEDIUM RISK
 
-Default rate: ~30%
+- MEDIUM RISK
 
-High-risk customers represent a small portion of customers but a large share of potential loss
+- HIGH RISK
 
-The model improves portfolio quality with a simple, interpretable approach
+# Ưu điểm:
 
-11. Power BI Dashboard
+- Dễ giải thích
 
-Dashboard includes:
+- Phù hợp với môi trường ngân hàng
 
-Portfolio overview KPIs
+- Không phụ thuộc vào machine learning
 
-Default rate by risk tier
+**9. Đánh giá mô hình & Mô phỏng kinh doanh**
+# Model Evaluation & Business Simulation
+- Đánh giá mô hình
 
-Credit exposure & potential loss
+- Confusion Matrix (TP, TN, FP, FN)
 
-Risk segmentation analysis
+- Accuracy, Precision, Recall
 
-12. Conclusion
+- Mô phỏng kinh doanh
 
-This project demonstrates how SQL-based analysis and business logic can deliver actionable insights in credit risk management without complex machine learning models.
+# Kịch bản: Từ chối khách hàng HIGH RISK
 
-13. Author
+- So sánh trước và sau khi áp dụng mô hình
 
-Đoàn Hải Xuyên
-Aspiring Data Analyst
-Skills: SQL | Power BI | Data Analysis | Business Thinking
+#Kết quả
+
+- Nhóm HIGH RISK chiếm tỷ lệ nhỏ khách hàng
+
+- Nhưng đóng góp phần lớn tổn thất tiềm năng
+
+# Việc loại bỏ nhóm này giúp:
+
+- Giảm đáng kể rủi ro tín dụng
+
+- Vẫn giữ được phần lớn quy mô cho vay
+
+**10. Dashboard Power BI**
+
+# Dashboard bao gồm:
+
+- Tổng quan danh mục tín dụng (Portfolio KPIs)
+
+- Tỷ lệ vỡ nợ theo nhóm rủi ro
+
+- Dư nợ & tổn thất tiềm năng
+
+- Phân tích phân khúc rủi ro
+
+- Hiệu quả mô hình & ROI
+
+**11. Kết luận (Conclusion)**
+
+# Dự án cho thấy rằng:
+
+- Với SQL + Power BI + tư duy kinh doanh
+
+- Không cần mô hình phức tạp
+
+# Vẫn có thể:
+
+- Quản trị rủi ro tín dụng hiệu quả
+
+- Hỗ trợ ra quyết định minh bạch
+
+- Giảm tổn thất tài chính cho ngân hàng
